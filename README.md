@@ -39,13 +39,13 @@ cd PrjAPIDjango
 
 ### 3) Crie e ative o ambiente virtual
 
-# Linux / macOS
+Linux / macOS
 
 python -m venv .venv
 source .venv/bin/activate
 
 
-# Windows (PowerShell)
+Windows (PowerShell)
 
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
