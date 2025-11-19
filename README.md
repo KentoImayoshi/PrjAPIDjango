@@ -1,94 +1,91 @@
-PrjAPIDjango – API com Django 3 (Aluraflix)
+# PrjAPIDjango
 
-Projeto de estudos desenvolvido a partir do curso “API com Django 3: Aprofundando em testes e documentação” da Alura
-.
+API REST em Django 3 + Django REST Framework, desenvolvida a partir do curso
+“API com Django 3: Aprofundando em testes e documentação” da Alura.
 
-O objetivo deste repositório é praticar Django REST Framework, testes automatizados e documentação da API (Swagger/OpenAPI), usando uma API temática de catálogo de vídeos (Aluraflix).
+Projeto focado em testes automatizados e documentação da API (Swagger / OpenAPI) usando uma API temática de catálogo de vídeos (Aluraflix).
 
-📚 Sobre o projeto
+## 🧰 Stack
 
-Este projeto implementa uma API REST que expõe recursos relacionados a um catálogo de conteúdos (programas/vídeos), com foco em:
+- Python 3.x
 
-Escrita de testes automatizados para:
+- Django 3.x
 
-Models
+- Django REST Framework
 
-Serializers
+---
 
-Views / Endpoints
+Biblioteca para documentação da API (Swagger / OpenAPI)
 
-Autenticação e permissões
+Framework de testes do Django (e possivelmente pytest/pytest-django)
 
-Uso de Django REST Framework para criação de APIs
+SQLite (padrão do Django) ou outro banco configurado no settings.py
 
-Geração de documentação automática da API (Swagger / OpenAPI)
+---
 
-Boas práticas de organização de projeto em Django
+## 🚀 Começando
+### 1) Pré-requisitos
 
-A estrutura geral do projeto é:
+- Python 3.x instalado
 
-manage.py – ponto de entrada do Django
+- pip funcionando no terminal
 
-setup/ – configurações do projeto Django
+- (Opcional) virtualenv ou uso do python -m venv
 
-aluraflix/ – app principal da API (models, serializers, views, urls etc.)
+### 2) Clone o projeto
 
-requirements.txt – dependências do projeto
-
-⚠️ Este repositório é voltado para fins didáticos e não deve ser utilizado diretamente em produção.
-
-🛠 Tecnologias utilizadas
-
-Python 3.x
-
-Django 3.x
-
-Django REST Framework
-
-Ferramenta de documentação de API (Swagger / OpenAPI)
-
-Framework de testes do Django e/ou bibliotecas auxiliares (ex.: pytest, pytest-django – conforme definido em requirements.txt)
-
-🚀 Como rodar o projeto localmente
-1. Clonar o repositório
 git clone https://github.com/KentoImayoshi/PrjAPIDjango.git
 cd PrjAPIDjango
 
-2. Criar e ativar o ambiente virtual
+### 3) Crie e ative o ambiente virtual
 
-Linux/macOS
+# Linux / macOS
 
 python -m venv .venv
 source .venv/bin/activate
 
 
-Windows (PowerShell)
+# Windows (PowerShell)
 
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 
-3. Instalar as dependências
+### 4) Instale as dependências
+
 pip install -r requirements.txt
 
-4. Aplicar as migrações
+### 5) Aplique as migrações
+
+Na raiz do projeto (onde está o manage.py):
+
 python manage.py migrate
 
-5. (Opcional) Criar um superusuário
+### 6) (Opcional) Crie um superusuário
 python manage.py createsuperuser
 
-6. Subir o servidor de desenvolvimento
+Você poderá acessar o Django Admin depois em:
+
+http://localhost:8000/admin/
+
+## ▶️ Rodando o servidor
+
+Ainda na raiz do projeto:
+
 python manage.py runserver
 
-
-A API estará disponível em:
+Por padrão, a aplicação sobe em:
 
 http://localhost:8000/
 
-📄 Documentação da API
+Se estiver usando outro host/porta, ajuste o comando, por exemplo:
 
-Durante o curso é configurada a documentação automática da API (Swagger / OpenAPI).
+python manage.py runserver 0.0.0.0:8000
 
-Depois de subir o servidor, procure por uma das URLs abaixo (dependendo de como foi configurado no código):
+## 📄 Documentação da API
+
+Durante o curso, a API é configurada para expor documentação automática (Swagger / OpenAPI).
+
+Depois de subir o servidor, teste alguns dos caminhos mais comuns (podem variar conforme o código do curso):
 
 http://localhost:8000/swagger/
 
@@ -96,62 +93,111 @@ http://localhost:8000/api/docs/
 
 http://localhost:8000/redoc/
 
-Nessa interface você pode:
+Caso nenhuma dessas URLs funcione, consulte o arquivo:
 
-Navegar pelos endpoints disponíveis
+setup/urls.py
 
-Ver parâmetros, exemplos de requisição e resposta
+para localizar a rota de documentação configurada.
 
-Testar chamadas diretamente pelo navegador
+Na interface de documentação você consegue:
 
-🧪 Testes automatizados
+Ver todos os endpoints disponíveis
 
-O foco do curso é aprofundar em testes, então este projeto inclui uma bateria de testes para diferentes camadas da aplicação.
+Conferir os schemas de request/response
 
-Para executar os testes:
+Testar chamadas direto pelo navegador
 
-Se estiver usando o framework de testes padrão do Django:
+## 🧪 Testes
+
+O objetivo do curso é aprofundar em testes, então o projeto inclui uma boa base de testes automatizados (models, serializers, views, autenticação etc.).
+
+Para rodar os testes com o framework padrão do Django:
 
 python manage.py test
 
-
-Se o projeto estiver configurado com pytest (verifique em requirements.txt):
+Se você configurar o projeto para usar pytest, basta:
 
 pytest
 
-🧭 Possíveis endpoints (exemplos)
+(Verifique se pytest e pytest-django estão listados em requirements.txt.)
 
-Os nomes exatos podem variar conforme o código do curso, mas, em geral, a API expõe recursos como:
+## 🌐 Endpoints (exemplo geral)
 
-Listagem e criação de programas/vídeos
+Os nomes exatos dos endpoints dependem do código final do curso, mas, de forma geral, a API segue o padrão REST do Django REST Framework, por exemplo:
 
-Detalhe, atualização e remoção de um programa
+Listagem de recursos
 
-Endpoints com autenticação / permissões
+Detalhe por ID
 
-Consulte a documentação da API (Swagger/OpenAPI) para ver a lista completa de rotas e exemplos.
+Criação, atualização e remoção
 
-🔮 Próximos passos / ideias de melhoria
+Exemplo de padrão (ilustrativo):
 
-Algumas ideias para evoluir o projeto além do curso:
+GET /programas/ – lista programas/vídeos
 
-Adicionar novos recursos (ex.: categorias, playlists, comentários)
+GET /programas/{id}/ – traz um programa específico
 
-Configurar versionamento de API
+POST /programas/ – cria novo programa
 
-Implementar paginação, ordenação e filtros mais avançados
+PUT /programas/{id}/ – atualiza
 
-Integrar com um banco de dados diferente (PostgreSQL, por exemplo)
+DELETE /programas/{id}/ – remove
 
-Configurar CI para rodar testes automaticamente a cada push
+✅ Para ver a lista real e atualizada de rotas, sempre prefira a documentação da API (Swagger / OpenAPI) em vez de confiar apenas neste README.
 
-👨‍🏫 Créditos
+## 🧩 Estrutura do projeto (resumo)
 
-Este projeto foi desenvolvido como parte do curso:
+```text
+├── aluraflix/
+│   ├── models.py        # Modelos da aplicação (ex.: Programa/Vídeo)
+│   ├── serializers.py   # Serializers DRF
+│   ├── views.py         # Views / ViewSets da API
+│   ├── urls.py          # Rotas da app aluraflix
+│   ├── tests.py         # Testes (ou pasta tests/)
+│   └── ...
+├── setup/
+│   ├── settings.py      # Configurações Django
+│   ├── urls.py          # Rotas globais do projeto
+│   ├── wsgi.py
+│   └── asgi.py
+├── manage.py            # CLI do Django
+├── requirements.txt     # Dependências do projeto
+└── .gitignore
+```
+
+A organização exata pode variar levemente conforme os passos do curso, mas a ideia geral é essa:
+um projeto Django em setup/ e uma app de domínio chamada aluraflix/.
+
+## 🛠 Troubleshooting
+
+Alguns problemas comuns:
+
+Erro de migração / tabela não encontrada
+
+Rode python manage.py migrate novamente.
+
+Se necessário, apague o banco local (ex.: db.sqlite3) e recrie as migrações.
+
+Porta 8000 já em uso
+
+Use outra porta:
+
+python manage.py runserver 8001
+
+
+Erro de importação de pacote
+
+Confira se o ambiente virtual está ativado.
+
+Rode pip install -r requirements.txt novamente.
+
+## 👨‍🏫 Créditos
+
+Projeto desenvolvido a partir do curso:
 
 API com Django 3: Aprofundando em testes e documentação
-Instrutor(a): Alura
+Plataforma: Alura
 
 Site: https://www.alura.com.br
 
-Repositório mantido por Kento Imayoshi para fins de estudo e portfólio.
+Repositório mantido por Kento Imayoshi para estudo, prática de testes e documentação de APIs com Django REST Framework.
